@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صَدَى | أداة تخطيط وإدارة الحملات الإعلامية</title>
+    <!-- Google Fonts: Tajawal for UI/Headings, Amiri for traditional print styled document -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- App Header (Control Center) -->
+        <header class="app-header no-print">
+            <div class="header-logo">
+                <span class="logo-icon">📢</span>
+                <h1>صَدَى</h1>
+                <span class="logo-subtitle">مخطط الحملات الإعلامية</span>
+            </div>
+            <div class="header-actions">
+                <button id="btn-demo" class="btn btn-secondary" title="ملء خطة حملة إعلامية تجريبية متكاملة">📋 ملء حملة تجريبية</button>
+                <div class="file-input-wrapper">
+                    <button class="btn btn-secondary">📥 استيراد خطة (JSON)</button>
+                    <input type="file" id="file-import" accept=".json" />
+                </div>
+                <button id="btn-export-json" class="btn btn-secondary">💾 حفظ مسودة (JSON)</button>
+                <button id="btn-export-md" class="btn btn-secondary">📝 تصدير Markdown</button>
+                <button id="btn-print" class="btn btn-primary">🖨️ طباعة الخطة وتصدير PDF</button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            
+            <!-- Right Pane: Wizard Inputs -->
+            <section class="wizard-pane no-print">
+                <!-- Stepper Progress Bar -->
+                <div class="stepper-progress">
+                    <div class="progress-bar" id="progress-bar" style="width: 16.66%;"></div>
+                    <div class="steps-indicators">
+                        <div class="step-indicator active" data-step="1" title="بيانات الحملة">١</div>
+                        <div class="step-indicator" data-step="2" title="التخطيط والرسالة">٢</div>
+                        <div class="step-indicator" data-step="3" title="خطة النشر اليومية">٣</div>
+                        <div class="step-indicator" data-step="4" title="توزيع المهام والأدوار">٤</div>
+                        <div class="step-indicator" data-step="5" title="معرض الوسائط والتصاميم">٥</div>
+                        <div class="step-indicator" data-step="6" title="المراجعة والخاتمة">٦</div>
+                    </div>
+                </div>
+
+                <form id="wizard-form" autocomplete="off" onsubmit="event.preventDefault();">
+                    
+                    <!-- Step 1: Cover Page & Target Audience -->
+                    <div class="wizard-step active" data-step="1">
+                        <h2>1. صفحة الغلاف والبيانات الأساسية للحملة</h2>
+                        <p class="step-description">أدخل البيانات العامة لتوثيق وتأسيس مقترح مشروع الحملة الإعلامية.</p>
+                        
+                        <div class="form-group">
+                            <label for="campaign-title">عنوان الحملة الإعلامية <span class="required">*</span></label>
+                            <input type="text" id="campaign-title" class="form-control" placeholder="مثال: حملة 'ارتقِ' للتسجيل في أكاديمية الحفاظ" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="campaign-objective-brief">الهدف الرئيسي للحملة إجمالاً <span class="required">*</span></label>
+                            <textarea id="campaign-objective-brief" class="form-control" rows="2" placeholder="ما الهدف الجوهري الذي تسعى الحملة لتحقيقه؟" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="target-age">الفئة العمرية المستهدفة <span class="required">*</span></label>
+                                <input type="text" id="target-age" class="form-control" placeholder="مثال: من 12 - 20 سنة والأباء" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="campaign-duration">المدة المقررة للحملة</label>
+                                <input type="text" id="campaign-duration" class="form-control" placeholder="مثال: 5 أيام، أسبوع، شهر...">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="team-members">أعضاء مجموعة العمل (أسماء الطلاب) <span class="required">*</span></label>
+                            <textarea id="team-members" class="form-control" rows="3" placeholder="اكتب كل اسم في سطر منفصل" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="delivery-date">تاريخ تقديم التقرير</label>
+                                <input type="text" id="delivery-date" class="form-control" placeholder="مثال: ذو الحجة 1447 هـ">
+                            </div>
+                            <div class="form-group">
+                                <label for="publish-date">تاريخ انطلاق الحملة</label>
+                                <input type="text" id="publish-date" class="form-control" placeholder="مثال: 1 محرم 1448 هـ">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Phase 1: Planning and Rationale -->
+                    <div class="wizard-step" data-step="2">
+                        <h2>2. المرحلة الأولى: التخطيط والتحليل الاستراتيجي</h2>
+                        <p class="step-description">تأسيس القواعد والرسائل الجوهرية والأسئلة المحورية للحملة الإعلامية.</p>
+
+                        <h3 class="section-subheading">الأسئلة المحورية للحملة</h3>
+                        
+                        <div class="form-group">
+                            <label for="q-students-message">ما هي الرسالة التي تحتاج أن تصل للطلاب حتى ينضموا؟</label>
+                            <textarea id="q-students-message" class="form-control" rows="2" placeholder="المحفز الأساسي والدافع المعنوي أو العملي للطلاب..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="q-campaign-means">ما الوسائل التي يمكن أن تستخدم في الحملة لإيصال المعنى؟</label>
+                            <input type="text" id="q-campaign-means" class="form-control" placeholder="مثال: مقاطع ريلز، انفوجرافيك، تغريدات، رسائل تيليجرام...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="q-marketing-way">كيف يسوق أصحاب المشاريع لمشاريعهم الإعلامية؟</label>
+                            <textarea id="q-marketing-way" class="form-control" rows="2" placeholder="الآلية التسويقية والترويجية لجذب انتباه الجمهور المستهدف..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="q-ad-arrival">حين دخلت الأكاديمية: كيف وصلك الإعلان؟ وما الذي دفعك للدخول؟</label>
+                            <textarea id="q-ad-arrival" class="form-control" rows="2" placeholder="استعن بالتجربة الشخصية لأعضاء الفريق لصياغة أفكار واقعية..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="q-academy-benefits">ماذا استفدت من الأكاديمية؟ (القيمة الحقيقية المضافة)</label>
+                            <textarea id="q-academy-benefits" class="form-control" rows="2" placeholder="أهم الثمرات التعليمية، التربوية والاجتماعية التي سنسوق لها..."></textarea>
+                        </div>
+
+                        <h3 class="section-subheading">استخراج المعاني والرسائل الأساسية</h3>
+                        
+                        <div class="form-group">
+                            <label for="core-meanings">المعاني والرسائل المستخرجة الملامسة لواقع الطلاب <span class="required">*</span></label>
+                            <textarea id="core-meanings" class="form-control" rows="3" placeholder="المعاني الجوهرية (مثال: الصحبة الصالحة، استغلال الوقت، بر الوالدين) - كل معنى في سطر" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="platform-algorithms">متطلبات المنصات وخوارزميات النشر المتبعة</label>
+                            <textarea id="platform-algorithms" class="form-control" rows="2" placeholder="مثال: خوارزميات ريلز انستجرام تتطلب الفيديوهات العمودية ذات الـ 9:16 مع جودة عالية، وتويتر يفضل النصوص القصيرة..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Workplan & Daily Schedule Table -->
+                    <div class="wizard-step" data-step="3">
+                        <h2>3. خطة النشر العملية والجدول اليومي</h2>
+                        <p class="step-description">رسم الخطة التشغيلية لجدول النشر اليومي متضمناً النصوص وتفاصيل الوسائط المصاحبة.</p>
+                        
+                        <div class="table-container">
+                            <table id="tbl-schedules" class="interactive-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">اليوم / الهدف</th>
+                                        <th style="width: 25%;">المحتوى المكتوب (النص/الوصف)</th>
+                                        <th style="width: 25%;">رابط التصميم / الصورة المرفقة</th>
+                                        <th style="width: 25%;">رابط مقطع الفيديو (يوتيوب/مباشر)</th>
+                                        <th style="width: 10%;">التشويق للغد</th>
+                                        <th style="width: 40px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows go here -->
+                                </tbody>
+                            </table>
+                            <button type="button" id="btn-add-schedule" class="btn btn-secondary btn-sm">+ إضافة يوم نشر جديد</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Phase 2: Production Team & Roles -->
+                    <div class="wizard-step" data-step="4">
+                        <h2>4. المرحلة الثانية: مرحلة الإنتاج وتوزيع الأدوار</h2>
+                        <p class="step-description">تقسيم المهام وتوضيح المسؤوليات لأعضاء الفريق الثقافي والفريق الإعلامي.</p>
+
+                        <h3 class="section-subheading">الفريق الثقافي (صياغة المحتوى والنصوص)</h3>
+                        
+                        <div class="form-group">
+                            <label for="cult-text-prep">إعداد النصوص والرسائل التحفيزية (لمنصات تويتر وتليجرام)</label>
+                            <input type="text" id="cult-text-prep" class="form-control" placeholder="اسم المسؤول (مثال: عبد الله أحمد)">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cult-hashtag">إدارة ومتابعة هاشتاق الحملة (#علمتني_الأكاديمية)</label>
+                            <input type="text" id="cult-hashtag" class="form-control" placeholder="اسم المسؤول أو آلية التنفيذ">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cult-design-copy">نصوص المنشورات المصممة</label>
+                                <input type="text" id="cult-design-copy" class="form-control" placeholder="اسم كاتب نصوص التصاميم">
+                            </div>
+                            <div class="form-group">
+                                <label for="cult-video-script">نصوص وحوارات الفيديو (السكريبت)</label>
+                                <input type="text" id="cult-video-script" class="form-control" placeholder="اسم كاتب نصوص مقاطع الفيديو">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cult-description-owner">الوصف النصي للمنشورات والتصميم التحفيزي</label>
+                            <input type="text" id="cult-description-owner" class="form-control" placeholder="مثال: عبد الرحمن باسم وسامي يحيى">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cult-video-shooters">الأعضاء المكلفين بتصوير مقاطع الفيديو المجهزة</label>
+                            <input type="text" id="cult-video-shooters" class="form-control" placeholder="مثال: محمد علي وسليمان خالد">
+                        </div>
+
+                        <h3 class="section-subheading">الفريق الإعلامي (التصميم والمونتاج والنشر)</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="media-design-posts">تصميم المنشورات والصفحات التوضيحية</label>
+                                <input type="text" id="media-design-posts" class="form-control" placeholder="اسم المصمم (فلان)">
+                            </div>
+                            <div class="form-group">
+                                <label for="media-video-editor">مونتاج الفيديوهات اليومية والريلز</label>
+                                <input type="text" id="media-video-editor" class="form-control" placeholder="اسم المونتير (علان)">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="media-motivation-design">تصميم رسائل التحفيز اليومية المصممة</label>
+                            <input type="text" id="media-motivation-design" class="form-control" placeholder="اسم المكلف بالتصميم أو التجميع">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="collab-mechanism">آلية التعاون والمراجعة الفنية والمرونة بين الفريقين</label>
+                            <textarea id="collab-mechanism" class="form-control" rows="2" placeholder="المرونة والتنسيق عند الحاجة للتعديل على نصوص أو إعادة المونتاج..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Visual Showcase & Asset Catalog -->
+                    <div class="wizard-step" data-step="5">
+                        <h2>5. معرض تجهيزات وتصاميم الحملة</h2>
+                        <p class="step-description">دليل ونماذج التصاميم والمقاطع والمنشورات التي ستُنشر مع روابط المعاينة التفاعلية.</p>
+                        
+                        <p class="table-helper-text">أدخل روابط للنماذج والتجهيزات التي قمت بإعدادها لعرضها مباشرة كمعرض للوسائط في التقرير النهائي.</p>
+
+                        <div class="table-container">
+                            <table id="tbl-assets" class="interactive-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 25%;">اسم النموذج / التجهيز</th>
+                                        <th style="width: 25%;">نوع النموذج (فيديو، صورة، ملف PDF)</th>
+                                        <th style="width: 45%;">رابط المعاينة المباشر للنموذج</th>
+                                        <th style="width: 40px;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic rows go here -->
+                                </tbody>
+                            </table>
+                            <button type="button" id="btn-add-asset" class="btn btn-secondary btn-sm">+ إضافة تجهيز جديد</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Phase 3: Final Completeness & Conclusion -->
+                    <div class="wizard-step" data-step="6">
+                        <h2>6. المرحلة الثالثة: إتمام النقص والنشر والخاتمة</h2>
+                        <p class="step-description">تفاصيل آلية النشر النهائية، ومراجعة النواقص، والخاتمة الرسمية للمشروع.</p>
+
+                        <div class="form-group">
+                            <label for="cult-final-review">آلية إتمام النقص وتعديل الخارطة (الفريق الثقافي)</label>
+                            <textarea id="cult-final-review" class="form-control" rows="2" placeholder="آلية تعديل الخارطة أو سد النقص الطارئ أثناء سير الحملة..."></textarea>
+                        </div>
+
+                        <h3 class="section-subheading">تقسيم الأعضاء النهائي للمجموعتين</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="list-media-team">أعضاء الفريق الإعلامي النهائي</label>
+                                <textarea id="list-media-team" class="form-control" rows="3" placeholder="كل عضو في سطر مستقل"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="list-cult-team">أعضاء الفريق الثقافي النهائي</label>
+                                <textarea id="list-cult-team" class="form-control" rows="3" placeholder="كل عضو في سطر مستقل"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="campaign-conclusion">خاتمة التقرير وتوصيات المجموعة <span class="required">*</span></label>
+                            <textarea id="campaign-conclusion" class="form-control" rows="3" placeholder="خاتمة رسمية ودعوة ملخصة لدعم نجاح الحملة الإعلامية..." required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="wizard-navigation">
+                        <button type="button" id="btn-prev" class="btn btn-secondary" style="display: none;">السابق</button>
+                        <button type="button" id="btn-next" class="btn btn-primary">التالي</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Left Pane: Live Printable Document Canvas -->
+            <section class="preview-pane" id="preview-pane">
+                <div class="preview-toolbar no-print">
+                    <span>📄 معاينة خطة الحملة الإعلامية المطبوعة (A4)</span>
+                    <span class="preview-status" id="preview-status">حفظ تلقائي مفعل</span>
+                </div>
+                
+                <div class="preview-scroll-wrapper">
+                    <div class="a4-document" id="a4-document">
+                        
+                        <!-- Page 1: Cover Page -->
+                        <article class="print-page cover-page" id="pv-page-cover">
+                            <div class="cover-basmalah">بسم الله الرحمن الرحيم</div>
+                            <div class="cover-main">
+                                <h1 class="cover-title" id="pv-title">عنوان مقترح الحملة الإعلامية</h1>
+                                <div class="cover-divider"></div>
+                                <h2 class="cover-subtitle">وثيقة التجهيزات وخطة الحملة الإعلامية النهائية</h2>
+                            </div>
+                            <div class="cover-metadata">
+                                <div class="meta-section">
+                                    <h3 class="meta-label">إعداد أعضاء المجموعة:</h3>
+                                    <ul class="meta-list" id="pv-members">
+                                        <li>عضو المجموعة الأول</li>
+                                        <li>عضو المجموعة الثاني</li>
+                                    </ul>
+                                </div>
+                                <div class="meta-section">
+                                    <h3 class="meta-label">المستهدفون والمعايير:</h3>
+                                    <ul class="meta-list">
+                                        <li><strong>الفئة المستهدفة:</strong> <span id="pv-target-age">--</span></li>
+                                        <li><strong>المدة المقررة:</strong> <span id="pv-duration">--</span></li>
+                                    </ul>
+                                </div>
+                                <div class="meta-dates">
+                                    <div class="date-item">
+                                        <span class="date-label">تاريخ تقديم الخطة:</span>
+                                        <span class="date-value" id="pv-delivery-date">--</span>
+                                    </div>
+                                    <div class="date-item">
+                                        <span class="date-label">موعد انطلاق النشر:</span>
+                                        <span class="date-value" id="pv-publish-date">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Page 2: Strategic Strategy & Rationale -->
+                        <article class="print-page text-page" id="pv-page-strategy">
+                            <h2 class="section-title">1. التخطيط والتحليل الاستراتيجي (المرحلة الأولى)</h2>
+                            <div class="section-content">
+                                <div class="summary-box">
+                                    <strong>الهدف الاستراتيجي الجوهري للحملة:</strong>
+                                    <p id="pv-objective-brief" style="margin-top: 5px; font-style: normal;">--</p>
+                                </div>
+
+                                <h3 class="subsection-title">الإجابة على الأسئلة المحورية للحملة:</h3>
+                                
+                                <div class="q-and-a-list">
+                                    <div class="qa-item">
+                                        <strong>س: ما هي الرسالة التي تحتاج أن تصل للطلاب حتى ينضموا للأكاديمية؟</strong>
+                                        <p id="pv-q-students-message">--</p>
+                                    </div>
+                                    <div class="qa-item">
+                                        <strong>س: ما الوسائل التي يمكن أن تستخدم في الحملة لإيصال الرسالة بذكاء؟</strong>
+                                        <p id="pv-q-campaign-means">--</p>
+                                    </div>
+                                    <div class="qa-item">
+                                        <strong>س: كيف يسوق أصحاب المشاريع لمشاريعهم الإعلامية؟</strong>
+                                        <p id="pv-q-marketing-way">--</p>
+                                    </div>
+                                    <div class="qa-item">
+                                        <strong>س: حين دخلت الأكاديمية: كيف وصلك الإعلان؟ وما الذي دفعك للدخول؟</strong>
+                                        <p id="pv-q-ad-arrival">--</p>
+                                    </div>
+                                    <div class="qa-item">
+                                        <strong>س: ماذا استفدت من الأكاديمية وتود نقله للطلاب الجدد؟</strong>
+                                        <p id="pv-q-academy-benefits">--</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Page 3: Core Messages & Media Platform Requirements -->
+                        <article class="print-page text-page" id="pv-page-messages-algorithms">
+                            <h2 class="section-title">2. الرسائل الجوهرية ومتطلبات خوارزميات النشر</h2>
+                            <div class="section-content">
+                                <h3 class="subsection-title">المعاني والرسائل الأساسية المستخرجة لمخاطبة واقع الطلاب:</h3>
+                                <ul id="pv-core-meanings" class="bullet-list">
+                                    <!-- Dynamic meanings -->
+                                </ul>
+
+                                <h3 class="subsection-title" style="margin-top: 30px;">آلية استغلال خوارزميات منصات التواصل الاجتماعي ومتطلباتها:</h3>
+                                <p id="pv-platform-algorithms" class="paragraph-text">--</p>
+                            </div>
+                        </article>
+
+                        <!-- Page 4: Workplan & Daily Publishing Calendar -->
+                        <article class="print-page text-page" id="pv-page-publishing-plan">
+                            <h2 class="section-title">3. خطة النشر العملية والجدول اليومي للحملة</h2>
+                            <div class="section-content">
+                                <p class="paragraph-text" style="font-weight: 500; font-style: italic;">الجدول التالي يبين التوزيع الزمني الدقيق للنشاطات والمنشورات والمقاطع والرسائل التحفيزية طوال أيام الحملة المجدولة:</p>
+                                
+                                <table class="print-table" id="pv-tbl-schedules">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 15%;">اليوم / الهدف</th>
+                                            <th style="width: 40%;">المحتوى المكتوب (النص/الوصف)</th>
+                                            <th style="width: 25%;">التصميم / الصورة</th>
+                                            <th style="width: 20%;">الفيديو المرفق</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dynamic schedule rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <!-- Page 5: Production Phase & Team Roles -->
+                        <article class="print-page text-page" id="pv-page-roles">
+                            <h2 class="section-title">4. مرحلة الإنتاج وتوزيع الأدوار والمسؤوليات (المرحلة الثانية)</h2>
+                            <div class="section-content">
+                                <h3 class="subsection-title">توزيع المهام - الفريق الثقافي (صياغة المحتوى والنصوص):</h3>
+                                <table class="print-table compact-table">
+                                    <tbody>
+                                        <tr>
+                                            <th style="width: 40%;">إعداد النصوص والرسائل التحفيزية (تويتر وتليجرام)</th>
+                                            <td id="pv-cult-text-prep">--</td>
+                                        </tr>
+                                        <tr>
+                                            <th>إدارة ومتابعة الهاشتاق الموحد (#علمتني_الأكاديمية)</th>
+                                            <td id="pv-cult-hashtag">--</td>
+                                        </tr>
+                                        <tr>
+                                            <th>صياغة نصوص المنشورات المصممة</th>
+                                            <td id="pv-cult-design-copy">--</td>
+                                        </tr>
+                                        <tr>
+                                            <th>كتابة نصوص وحوارات الفيديو (السكريبت)</th>
+                                            <td id="pv-cult-video-script">--</td>
+                                        </tr>
+                                        <tr>
+                                            <th>الوصف في المنشورات والتصميم التحفيزي</th>
+                                            <td id="pv-cult-description-owner">--</td>
+                                        </tr>
+                                        <tr>
+                                            <th>تصوير المقاطع المجهزة فنياً</th>
+                                            <td id="pv-cult-video-shooters">--</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <h3 class="subsection-title" style="margin-top: 30px;">توزيع المهام - الفريق الإعلامي (التصميم والمونتاج والنشر):</h3>
+                                <table class="print-table compact-table">
+                                    <tbody>
+                                        <tr>
+                                            <th style="width: 40%;">تصميم المنشورات والصفحات التوضيحية البصرية</th>
+                                            <td id="pv-media-design-posts">--</td>
+                                        </tr>
+                                        <tr>
+                                            <th>مونتاج وتعديل الفيديوهات اليومية والريلز</th>
+                                            <td id="pv-media-video-editor">--</td>
+                                        </tr>
+                                        <tr>
+                                            <th>تصميم رسائل التحفيز البصرية اليومية</th>
+                                            <td id="pv-media-motivation-design">--</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="value-add-box" style="margin-top: 20px;">
+                                    <strong>آلية التعاون والمراجعة بين الفريقين لضمان المرونة الفنية:</strong>
+                                    <p id="pv-collab-mechanism" style="margin-top: 5px; font-size: 1rem;">--</p>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Page 6: Embedded Media Preview & Designs Gallery -->
+                        <article class="print-page text-page" id="pv-page-assets-gallery">
+                            <h2 class="section-title">5. معرض التجهيزات والتصاميم والفيديوهات (تفاعلي)</h2>
+                            <div class="section-content">
+                                <p class="paragraph-text" style="font-style: italic; margin-bottom: 20px;">تجهيزات الحملة الإعلامية ونماذج العمل الرقمية المجهزة للنشر (تظهر لحظياً عند تعبئة روابط صالحة للصور ومقاطع الفيديو):</p>
+                                
+                                <div class="media-gallery" id="pv-media-gallery">
+                                    <!-- Dynamic cards with image renders and YouTube/Vimeo player embeds go here -->
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Page 7: Final Publishing Check & Conclusion -->
+                        <article class="print-page text-page" id="pv-page-publish-wrap">
+                            <h2 class="section-title">6. مرحلة إتمام النقص والنشر والخاتمة (المرحلة الثالثة)</h2>
+                            <div class="section-content">
+                                <h3 class="subsection-title">آلية إتمام النقص وتعديل الخارطة من الفريق الثقافي:</h3>
+                                <p id="pv-cult-final-review" class="paragraph-text">--</p>
+
+                                <h3 class="subsection-title" style="margin-top: 25px;">التقسيم النهائي لأعضاء الفريقين للمشروع:</h3>
+                                <table class="print-table compact-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 50%;">الفريق الإعلامي (إنتاج ونشر)</th>
+                                            <th style="width: 50%;">الفريق الثقافي (نصوص وتحرير)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td id="pv-list-media-team" style="vertical-align: top; white-space: pre-wrap;">--</td>
+                                            <td id="pv-list-cult-team" style="vertical-align: top; white-space: pre-wrap;">--</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="conclusion-section" style="margin-top: 40px;">
+                                    <h3 class="conclusion-title">خاتمة التقرير وتوصيات الحملة</h3>
+                                    <p id="pv-campaign-conclusion" class="conclusion-text">--</p>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

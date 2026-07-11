@@ -1,0 +1,855 @@
+/* ==========================================================================
+   SADA CSS SYSTEM - Media Campaign Planner Core
+   ========================================================================== */
+
+:root {
+    --primary: #0f172a;        /* Deep Slate 900 */
+    --primary-light: #1e293b;  /* Slate 800 */
+    --accent: #6366f1;         /* Indigo 500 */
+    --accent-hover: #4f46e5;   /* Indigo 600 */
+    --bg-app: #0b1329;         /* Very Dark Slate Blue */
+    --bg-wizard: #111d37;      /* Dark Glass Panel */
+    --border-color: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --hover-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.2), 0 4px 6px -4px rgb(0 0 0 / 0.2);
+    
+    --font-ui: 'Tajawal', system-ui, -apple-system, sans-serif;
+    --font-doc: 'Amiri', 'Tajawal', serif;
+}
+
+/* Force light themes in document preview and standard executive colors for editor */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-ui);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* App Container Layout */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Header Component */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: var(--bg-wizard);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 1.6rem;
+}
+
+.header-logo h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+}
+
+.logo-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--primary-light);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Button UI system */
+.btn {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--primary-light);
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+    color: #ffffff;
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    border-radius: 6px;
+}
+
+.btn-danger {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+/* File inputs styling */
+.file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.file-input-wrapper input[type=file] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    font-size: 100px;
+    cursor: pointer;
+}
+
+/* Workspace Split view */
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ==========================================================================
+   WIZARD INPUT PANE (Right Pane)
+   ========================================================================== */
+.wizard-pane {
+    width: 40%;
+    min-width: 480px;
+    background-color: var(--bg-wizard);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+/* Stepper Progress bar */
+.stepper-progress {
+    background-color: var(--primary-light);
+    height: 6px;
+    width: 100%;
+    border-radius: 3px;
+    position: relative;
+    margin-bottom: 30px;
+    margin-top: 10px;
+}
+
+.progress-bar {
+    background-color: var(--accent);
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.steps-indicators {
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    width: 100%;
+    top: -10px;
+}
+
+.step-indicator {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: var(--bg-wizard);
+    border: 2px solid var(--border-color);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.step-indicator.active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+}
+
+.step-indicator.completed {
+    background-color: var(--primary-light);
+    border-color: var(--primary-light);
+    color: #ffffff;
+}
+
+/* Wizard Steps Animations */
+.wizard-step {
+    display: none;
+    flex-direction: column;
+    animation: slideUp 0.25s ease-out;
+}
+
+.wizard-step.active {
+    display: flex;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.wizard-step h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.step-description {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.section-subheading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 20px 0 10px 0;
+    border-right: 3px solid var(--accent);
+    padding-right: 8px;
+}
+
+/* Form inputs styling */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.required {
+    color: #ef4444;
+}
+
+.form-control {
+    width: 100%;
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    padding: 10px 14px;
+    background-color: var(--primary-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+    resize: vertical;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+    background-color: var(--bg-wizard);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Interactive tables and fields */
+.table-helper-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.table-container {
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow-x: auto;
+    background-color: var(--primary-light);
+    padding: 8px;
+}
+
+.interactive-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    min-width: 600px;
+}
+
+.interactive-table th {
+    text-align: right;
+    padding: 8px;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.interactive-table td {
+    padding: 6px 4px;
+    vertical-align: middle;
+}
+
+.interactive-table .form-control {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+    border-radius: 4px;
+}
+
+.wizard-navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   PREVIEW DOCUMENT CANVAS (Left Pane)
+   ========================================================================== */
+.preview-pane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #0f172a;
+    overflow: hidden;
+}
+
+.preview-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    background-color: var(--bg-wizard);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.preview-status {
+    color: #10b981;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.preview-scroll-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+/* A4 Page layout styling */
+.a4-document {
+    width: 794px;
+    min-height: 1123px;
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.2);
+    border: 1px solid #334155;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    direction: rtl;
+    color: #1e293b;
+    position: relative;
+}
+
+.a4-document * {
+    font-family: var(--font-doc);
+}
+
+.print-page {
+    position: relative;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.print-page:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Cover Page styling */
+.cover-page {
+    height: 1000px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    padding: 60px 0;
+}
+
+.cover-basmalah {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 40px;
+}
+
+.cover-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.cover-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    max-width: 600px;
+}
+
+.cover-divider {
+    width: 120px;
+    height: 4px;
+    background-color: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 20px;
+}
+
+.cover-subtitle {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.cover-metadata {
+    width: 100%;
+    border-top: 2px solid #e2e8f0;
+    padding-top: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    text-align: right;
+}
+
+.meta-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-label {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.meta-list {
+    list-style: none;
+    font-size: 1.05rem;
+    color: #1e293b;
+}
+
+.meta-list li {
+    margin-bottom: 4px;
+}
+
+.meta-dates {
+    grid-column: span 2;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 15px;
+    font-size: 0.95rem;
+}
+
+.date-item {
+    display: flex;
+    gap: 6px;
+}
+
+.date-label {
+    font-weight: 700;
+    color: #64748b;
+}
+
+.date-value {
+    color: #1e293b;
+}
+
+/* Sections & Typography styling inside A4 document */
+.section-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+}
+
+.subsection-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.paragraph-text {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #334155;
+    text-align: justify;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+}
+
+/* Layout boxes inside preview document */
+.summary-box {
+    background-color: #f8fafc;
+    border-right: 4px solid var(--accent);
+    padding: 15px 20px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    border-radius: 0 6px 6px 0;
+    color: #1e293b;
+}
+
+.value-add-box {
+    background-color: #eef2ff;
+    border-right: 4px solid var(--accent);
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 0 6px 6px 0;
+    color: #1e293b;
+}
+
+.appendix-box {
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    padding: 15px;
+    font-size: 1rem;
+    border-radius: 6px;
+    white-space: pre-wrap;
+}
+
+.q-and-a-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.qa-item {
+    background-color: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+.qa-item strong {
+    font-family: 'Tajawal', sans-serif;
+    display: block;
+    font-size: 0.95rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+}
+
+.qa-item p {
+    font-size: 1.1rem;
+    color: #334155;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.bullet-list {
+    margin-right: 25px;
+    margin-bottom: 15px;
+    font-size: 1.15rem;
+}
+
+.bullet-list li {
+    margin-bottom: 6px;
+    color: #334155;
+}
+
+/* Standard Printable Tables */
+.print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.print-table th, .print-table td {
+    border: 1px solid #94a3b8;
+    padding: 8px 12px;
+    text-align: right;
+}
+
+.print-table th {
+    background-color: #f1f5f9;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.print-table td {
+    color: #334155;
+}
+
+.compact-table th, .compact-table td {
+    padding: 6px 10px;
+}
+
+/* Interactive Media Gallery Cards inside Preview Panel */
+.media-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.media-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    page-break-inside: avoid;
+}
+
+.media-card-title {
+    padding: 10px 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    background-color: #f1f5f9;
+}
+
+.media-card-body {
+    flex: 1;
+    position: relative;
+    background-color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+}
+
+/* Responsive 16:9 Video Container */
+.video-responsive {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.image-preview-fit {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.no-media-preview {
+    font-size: 0.85rem;
+    color: #64748b;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Conclusion layout */
+.conclusion-section {
+    border-top: 2px solid #e2e8f0;
+    padding-top: 20px;
+}
+
+.conclusion-title {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+.conclusion-text {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    text-align: justify;
+    font-style: italic;
+    color: #334155;
+}
+
+/* ==========================================================================
+   PRINT MEDIA RULES (@media print override)
+   ========================================================================== */
+@media print {
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
+
+    body {
+        background-color: #ffffff;
+        color: #000000;
+        font-size: 12pt;
+        overflow: visible !important;
+        height: auto !important;
+    }
+
+    /* Hide GUI controls completely */
+    .no-print,
+    .app-header,
+    .wizard-pane,
+    .preview-toolbar,
+    .interactive-table th:last-child,
+    .interactive-table td:last-child {
+        display: none !important;
+    }
+
+    /* Expand preview wrappers to print full sizes */
+    .app-container,
+    .main-content,
+    .preview-pane,
+    .preview-scroll-wrapper {
+        display: block !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        width: auto !important;
+    }
+
+    .a4-document {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        background: transparent !important;
+    }
+
+    .print-page {
+        page-break-after: always;
+        page-break-inside: avoid;
+        border-bottom: none !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+        height: auto !important;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .print-page:last-child {
+        page-break-after: avoid;
+    }
+
+    .cover-page {
+        height: 90vh !important;
+        min-height: 90vh !important;
+        justify-content: space-between !important;
+    }
+
+    table, .media-card {
+        page-break-inside: avoid;
+    }
+
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+}
